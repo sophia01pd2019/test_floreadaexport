@@ -1,0 +1,5 @@
+FileID	Sample	Spacer	Backbone	gSZID	crRNAMOI	Stain	CellType
+"259"	PC3_NT	None-No_guide	CRISPRa-VP64	pSZ002	0.5	GFP_only	PC3
+"260"	PC3_NT	None-No_guide	CRISPRa-VPR	pSZ003	0.5	GFP_only	PC3
+
+
