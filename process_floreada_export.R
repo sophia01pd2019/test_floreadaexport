@@ -3,7 +3,7 @@
 # Replaces 2021-10-24_processflowjoexport.R
 
 # Set your parent directory
-parentdir <- '/Users/sophia01px2019/Downloads/test_floreadaexport'
+parentdir <- '/Users/sophia01px2019/Downloads/bears_floreada_processing/worked_example/test_floreadaexport'
 
 setwd(parentdir)
 
@@ -46,6 +46,16 @@ gfp_positive <- processFloreadaExportDir(
   platesetup_file = 'platesetup.txt',
   fileout = 'BFP_combodf.txt'
 )
+
+masterdf <- bind_rows(all_cells, pc3_gated, gfp_positive)
+
+fwrite(masterdf, 
+       file.path(parentdir, 'floreadexport_092925/masterdf.txt'),
+       sep = '\t', 
+       quote = FALSE)
+
+print(paste("Master file created with", nrow(masterdf), "total rows"))
+print(table(masterdf$csvstring))  # Shows which gates are in the master file
 
 # If you add more samples (260, 261, etc.) with the same naming pattern:
 #   259_all.csv, 260_all.csv, 261_all.csv     ← All matched by '_all.csv'
